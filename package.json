@@ -1,0 +1,65 @@
+{
+  "name": "agentreplay",
+  "version": "0.1.0",
+  "description": "Local recorder and replay verifier for AI-agent command runs.",
+  "type": "module",
+  "bin": {
+    "agentreplay": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "docs"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "check": "npm run typecheck && npm test && npm run build",
+    "format:check": "prettier \"**/*.{md,json,yml,yaml,ts}\" --check",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run check",
+    "agentreplay": "tsx src/cli.ts"
+  },
+  "keywords": [
+    "ai-agent",
+    "agent-debugging",
+    "replay",
+    "observability",
+    "llm-security",
+    "developer-tools"
+  ],
+  "homepage": "https://github.com/David-Wu1119/agentreplay#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/David-Wu1119/agentreplay.git"
+  },
+  "bugs": {
+    "url": "https://github.com/David-Wu1119/agentreplay/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.18.0"
+  },
+  "packageManager": "pnpm@10.11.0",
+  "dependencies": {
+    "commander": "^14.0.2",
+    "fast-glob": "^3.3.3",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.3",
+    "prettier": "^3.8.3",
+    "tsup": "^8.5.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.15"
+  }
+}
